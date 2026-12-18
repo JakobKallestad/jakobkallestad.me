@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jakob Kallestad — Work in Permanent Progress</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --card: #131823;
+      --border: #232b3d;
+      --text: #e9edf5;
+      --muted: #93a0b8;
+      --accent: #73d2a4;
+      --accent-soft: rgba(115, 210, 164, 0.12);
+      --link: #7cb4ff;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(115, 210, 164, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(124, 180, 255, 0.07), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 22px 80px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(115, 210, 164, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .tagline {
+      margin-top: 14px;
+      font-size: 1.14rem;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .status-strip {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: #c8d2e5;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .section h2 {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .section p + p {
+      margin-top: 10px;
+    }
+
+    .editable-note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 620px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .mini-card h3 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .mini-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 550;
+      font-size: 0.92rem;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+
+    .link-btn:hover {
+      border-color: var(--link);
+      background: rgba(124, 180, 255, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .link-btn span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .placeholder {
+      color: var(--muted);
+      border-style: dashed;
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    footer a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">jakobkallestad.me · v0.1-ish</span>
+    <h1>Hi, I'm Jakob.</h1>
+    <p class="tagline">
+      I buy slightly too many domain names, build things that occasionally stay online, and promise myself I will write a proper bio right after one more side project.
+    </p>
+
+    <div class="status-strip">
+      <span class="dot"></span>
+      <span>Currently: turning suspiciously specific ideas into small apps (replace this line whenever).</span>
+    </div>
+
+    <section class="section">
+      <h2>About (the honest draft)</h2>
+      <p>
+        <!-- EDIT: Replace these paragraphs with your actual intro -->
+        This is a placeholder bio that took less time to deploy than picking a font. Normally this is where people list three buzzwords and pretend they wake up at 5 AM.
+      </p>
+      <p>
+        For now, just know I'm based in Norway, enjoy building clever software and playful web/mobile experiments, and have a domain-registration habit that deserves its own dashboard.
+      </p>
+      <p class="editable-note">Tip: Edit <code>index.html</code> to drop in your real story, hobbies, or mild opinions.</p>
+    </section>
+
+    <section class="section">
+      <h2>What I'm Building</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>Current Main Thing</h3>
+          <p>Drop a one-liner here about whatever project is currently eating your evenings.</p>
+        </div>
+        <div class="mini-card">
+          <h3>The Domain Hoard</h3>
+          <p>Yes, there is an entire showcase site just for my domains. Check it out below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Find Me Elsewhere</h2>
+      <div class="links">
+        <a class="link-btn" href="https://github.com/JakobKallestad" target="_blank" rel="noopener noreferrer">
+          GitHub <span>↗</span>
+        </a>
+        <a class="link-btn" href="https://domains.jakobkallestad.me" target="_blank" rel="noopener noreferrer">
+          Domains <span>↗</span>
+        </a>
+        <!-- EDIT: Replace # with your real LinkedIn URL -->
+        <a class="link-btn placeholder" href="#add-linkedin-url" title="Update this href in index.html">
+          LinkedIn <span>add URL</span>
+        </a>
+        <!-- EDIT: Replace # with your CV link or PDF path -->
+        <a class="link-btn placeholder" href="#add-cv-url" title="Update this href in index.html">
+          CV / Resume <span>add URL</span>
+        </a>
+        <!-- EDIT: Replace with your preferred contact email -->
+        <a class="link-btn placeholder" href="mailto:jakobvkallestad@gmail.com">
+          Email <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        No trackers, no cookie banner, no newsletter popup. You're welcome. ·
+        <a href="https://domains.jakobkallestad.me">domains.jakobkallestad.me</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
